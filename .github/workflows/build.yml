@@ -130,7 +130,7 @@ jobs:
     env:
       ARCH: ${{ matrix.arch }}
       KERNEL_VERSION: ${{ needs.preflight.outputs.kernel_version }}
-      KBUILD_BUILD_USER: byjoey
+      KBUILD_BUILD_USER: RisesunStudios
       KBUILD_BUILD_HOST: actions-bbr-v3
     steps:
       - name: 检查是否已发布

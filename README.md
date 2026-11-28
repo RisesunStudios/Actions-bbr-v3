@@ -5,7 +5,7 @@
 脚本入口：
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/byJoey/Actions-bbr-v3/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/RisesunStudios/Actions-bbr-v3/main/install.sh)
 ```
 
 首次运行后脚本会自动安装联网快捷命令，后续可直接运行：
@@ -40,7 +40,7 @@ Debian testing/unstable 如果缺少 `VERSION_ID`，脚本会按 `VERSION_CODENA
 | CentOS / CentOS Stream / Rocky / AlmaLinux | 暂不支持 | 尚无原生 `.rpm` 产物，也未接入 `dracut`、`kernel-install` 与 GRUB/BLS 流程 |
 | Docker / LXC / OpenVZ 等共享宿主内核的容器 | 不支持在容器内更换内核 | 必须在可控制内核与引导的宿主机上安装 |
 
-Alpine 与 CentOS 的支持请求分别跟踪于 [#32](https://github.com/byJoey/Actions-bbr-v3/issues/32) 和 [#40](https://github.com/byJoey/Actions-bbr-v3/issues/40)。它们需要原生打包、安装钩子和实际启动测试，不能通过安装 `dpkg` 或转换 `.deb` 包获得可靠支持。CentOS 7/8 已停止维护，也不能直接沿用本项目 Linux 7.x 的系统要求。
+Alpine 与 CentOS 的支持请求分别跟踪于 [#32](https://github.com/RisesunStudios/Actions-bbr-v3/issues/32) 和 [#40](https://github.com/RisesunStudios/Actions-bbr-v3/issues/40)。它们需要原生打包、安装钩子和实际启动测试，不能通过安装 `dpkg` 或转换 `.deb` 包获得可靠支持。CentOS 7/8 已停止维护，也不能直接沿用本项目 Linux 7.x 的系统要求。
 
 本项目当前内核主线为 Linux 7.x。安装内核时脚本会按最低支持系统拦截过旧环境，避免因用户态、initramfs 或引导链路过旧导致启动失败或 kernel panic。推荐系统是更稳妥的部署选择；旧系统仍可使用状态检查、网络调优、清空优化和卸载功能。
 
@@ -100,7 +100,7 @@ linux-7.3.y -> patches/bbrv3-linux-7.3.patch
 ## 安装最新版
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/byJoey/Actions-bbr-v3/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/RisesunStudios/Actions-bbr-v3/main/install.sh)
 ```
 
 首次运行后也可以直接输入：
@@ -132,7 +132,7 @@ b
 
 ```bash
 export GITHUB_TOKEN=你的 GitHub Token
-bash <(curl -fsSL https://raw.githubusercontent.com/byJoey/Actions-bbr-v3/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/RisesunStudios/Actions-bbr-v3/main/install.sh)
 ```
 
 ## 指定版本安装
@@ -192,7 +192,7 @@ uname -v
 cat /proc/version
 ```
 
-`/etc/os-release` 中的 `ID=debian` 表示当前用户态系统仍是 Debian；`uname -r` 显示正在运行的内核版本，`uname -v` 和 `/proc/version` 显示构建信息。客户端显示 Ubuntu 不代表安装错了系统，也不影响 BBRv3 的工作。编译器来源会如实保留，因此不能保证所有 SSH 客户端都按发行版识别。相关反馈见 [#38](https://github.com/byJoey/Actions-bbr-v3/issues/38)。
+`/etc/os-release` 中的 `ID=debian` 表示当前用户态系统仍是 Debian；`uname -r` 显示正在运行的内核版本，`uname -v` 和 `/proc/version` 显示构建信息。客户端显示 Ubuntu 不代表安装错了系统，也不影响 BBRv3 的工作。编译器来源会如实保留，因此不能保证所有 SSH 客户端都按发行版识别。相关反馈见 [#38](https://github.com/RisesunStudios/Actions-bbr-v3/issues/38)。
 
 ## 加速模式
 
@@ -394,7 +394,7 @@ CVE-2026-31431 对应的 AEAD userspace 接口在新构建内核中由内核配�
 
 ```bash
 command -v python3 >/dev/null 2>&1 || (sudo apt update && sudo apt install -y python3)
-curl -fsSL -o cve_2026_31431_detector.py https://raw.githubusercontent.com/byJoey/Actions-bbr-v3/main/cve_2026_31431_detector.py
+curl -fsSL -o cve_2026_31431_detector.py https://raw.githubusercontent.com/RisesunStudios/Actions-bbr-v3/main/cve_2026_31431_detector.py
 chmod +x cve_2026_31431_detector.py
 sudo python3 cve_2026_31431_detector.py
 ```
@@ -412,13 +412,13 @@ sudo python3 cve_2026_31431_detector.py
 - 关闭 debug info。
 - 拒绝发布 `*-dbg*.deb` / `*-dbgsym*.deb`。
 
-构建不会自动更新 BBR patch 本身，也不会把另一个版本的源码改成预期版本号发布。构建用户名与主机名固定为 `byjoey@actions-bbr-v3`；编译器版本保留真实来源。
+构建不会自动更新 BBR patch 本身，也不会把另一个版本的源码改成预期版本号发布。构建用户名与主机名固定为 `RisesunStudios@actions-bbr-v3`；编译器版本保留真实来源。
 
 ## 安装失败与云平台恢复
 
 ### OCI ARM64：DKMS 模块编译失败
 
-[#37](https://github.com/byJoey/Actions-bbr-v3/issues/37) 中的实际失败项是第三方 `mimic/0.7.1` 的 DKMS 构建，随后 `/etc/kernel/postinst.d/dkms` 返回错误，导致新内核包停在 `half-configured`。这份日志不能证明 OCI ARM64 本身不受支持。
+[#37](https://github.com/RisesunStudios/Actions-bbr-v3/issues/37) 中的实际失败项是第三方 `mimic/0.7.1` 的 DKMS 构建，随后 `/etc/kernel/postinst.d/dkms` 返回错误，导致新内核包停在 `half-configured`。这份日志不能证明 OCI ARM64 本身不受支持。
 
 出现 `dkms autoinstall ... failed` 时，先保留当前可启动内核，查看具体失败模块：
 
@@ -437,7 +437,7 @@ sudo tail -n 120 /var/lib/dkms/mimic/0.7.1/build/make.log
 
 ### Azure：重启后无法连接
 
-[#39](https://github.com/byJoey/Actions-bbr-v3/issues/39) 的配置对比已指出旧构建缺少 Hyper-V 驱动，可能导致系统找不到根磁盘或网卡。SSH 防火墙放行无法修复这个启动阶段的问题。
+[#39](https://github.com/RisesunStudios/Actions-bbr-v3/issues/39) 的配置对比已指出旧构建缺少 Hyper-V 驱动，可能导致系统找不到根磁盘或网卡。SSH 防火墙放行无法修复这个启动阶段的问题。
 
 新构建会强制检查 Hyper-V 磁盘、网卡、PCI 和 NVMe 支持；安装脚本也会在识别到 Hyper-V 环境时检查下载包的驱动配置。缺少启动驱动就中止安装，不会继续提示重启。已经下载或安装的历史包不会因此自动修好，请使用修复后重新构建的产物。
 
@@ -479,10 +479,10 @@ grep -E '^CONFIG_(HYPERV|HYPERV_STORAGE|HYPERV_NET|PCI_HYPERV|SCSI|BLK_DEV_SD|NV
 
 ## Star History
 
-<a href="https://star-history.dera.page/#byJoey/Actions-bbr-v3&Timeline">
+<a href="https://star-history.dera.page/#RisesunStudios/Actions-bbr-v3&Timeline">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=byJoey/Actions-bbr-v3&type=Timeline&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=byJoey/Actions-bbr-v3&type=Timeline" />
-   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=byJoey/Actions-bbr-v3&type=Timeline" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=RisesunStudios/Actions-bbr-v3&type=Timeline&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=RisesunStudios/Actions-bbr-v3&type=Timeline" />
+   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=RisesunStudios/Actions-bbr-v3&type=Timeline" />
  </picture>
 </a>

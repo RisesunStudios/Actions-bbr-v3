@@ -50,7 +50,7 @@ grep -v "MODULE_DESCRIPTION" net/ipv4/tcp_bbr.c > net/ipv4/tcp_bbr.c.tmp
 mv net/ipv4/tcp_bbr.c.tmp net/ipv4/tcp_bbr.c
 echo 'MODULE_DESCRIPTION("TCP BBR v3 Max - aggressive throughput profile by Joey");' >> net/ipv4/tcp_bbr.c
 
-export KBUILD_BUILD_USER=byjoey
+export KBUILD_BUILD_USER=RisesunStudios
 export KBUILD_BUILD_HOST=actions-bbr-v3
 
 export GITHUB_WORKSPACE="$repo_root"

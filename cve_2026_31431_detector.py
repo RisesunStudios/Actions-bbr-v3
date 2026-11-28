@@ -122,7 +122,7 @@ def main() -> None:
     esp6_loaded = is_module_loaded("esp6")
     rxrpc_loaded = is_module_loaded("rxrpc")
 
-    security_conf_path = "/etc/modprobe.d/99-joeyblog-security.conf"
+    security_conf_path = "/etc/modprobe.d/99-RisesunStudiosblog-security.conf"
     security_conf = read_security_conf(security_conf_path)
     dirtyfrag_rules_ok = all(
         has_rule(security_conf, rule)

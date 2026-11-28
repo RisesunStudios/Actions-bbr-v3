@@ -208,7 +208,7 @@ cat /proc/version
 选择后脚本会立即尝试应用配置，并询问是否永久写入：
 
 ```text
-/etc/sysctl.d/99-joeyblog.conf
+/etc/sysctl.d/99-RisesunStudiosblog.conf
 ```
 
 脚本不仅会写入 `net.core.default_qdisc`，还会尝试把当前默认路由出口网卡的 root qdisc 立即替换为所选算法，避免只对新建队列生效、当前网卡实际仍保持旧队列。
@@ -216,7 +216,7 @@ cat /proc/version
 对于需要模块加载的队列算法，脚本会尝试加载对应 `sch_*` 模块，并在需要时写入：
 
 ```text
-/etc/modules-load.d/joeyblog-qdisc.conf
+/etc/modules-load.d/RisesunStudiosblog-qdisc.conf
 ```
 
 ## 亚太机器 TCP 调优
@@ -239,7 +239,7 @@ net.ipv4.tcp_slow_start_after_idle = 0
 配置文件路径：
 
 ```text
-/etc/sysctl.d/99-joeyblog.conf
+/etc/sysctl.d/99-RisesunStudiosblog.conf
 ```
 
 ## BBR v3 智能带宽优化
@@ -274,7 +274,7 @@ net.ipv4.tcp_slow_start_after_idle = 0
 配置同样写入：
 
 ```text
-/etc/sysctl.d/99-joeyblog.conf
+/etc/sysctl.d/99-RisesunStudiosblog.conf
 ```
 
 ## BBR v3 疯批模式
@@ -313,7 +313,7 @@ net.ipv4.tcp_moderate_rcvbuf = 1
 net.ipv4.tcp_ecn = 0
 ```
 
-脚本还会把当前默认出口网卡的运行态 `txqueuelen` 拉高到 `100000`，让测速时本机发送队列更激进。该项不是 sysctl 参数，不会写入 `/etc/sysctl.d/99-joeyblog.conf`。
+脚本还会把当前默认出口网卡的运行态 `txqueuelen` 拉高到 `100000`，让测速时本机发送队列更激进。该项不是 sysctl 参数，不会写入 `/etc/sysctl.d/99-RisesunStudiosblog.conf`。
 
 其中核心参数应用失败会中止；不同内核可能不支持部分附加参数，脚本会尽量写入，失败的附加项不会阻断整个模式。
 
@@ -346,7 +346,7 @@ net.ipv4.tcp_ecn = 0
 同时删除：
 
 ```text
-/etc/modules-load.d/joeyblog-qdisc.conf
+/etc/modules-load.d/RisesunStudiosblog-qdisc.conf
 ```
 
 该功能只清空网络优化配置，不卸载 BBR 内核，也不移除 Dirty Frag 安全缓解规则或 IPv6 开关配置。当前运行态参数可能需要重启后完全恢复为系统默认值。
@@ -356,12 +356,12 @@ net.ipv4.tcp_ecn = 0
 菜单 `13` 会在确认后禁用当前接口和以后新建接口的 IPv6，配置独立保存到：
 
 ```text
-/etc/sysctl.d/99-joeyblog-ipv6.conf
+/etc/sysctl.d/99-RisesunStudiosblog-ipv6.conf
 ```
 
 当前 SSH 连接使用 IPv6，或机器没有 IPv4 默认路由时，脚本会拒绝禁用，避免直接切断管理连接。需要 IPv6 的服务和客户端也会受影响，执行前请确认用途。
 
-首次禁用前，脚本会把 `all`、`default` 和当前各接口的 `disable_ipv6` 原值保存到 `/var/lib/joeyblog/ipv6-before-disable`，重复禁用不会覆盖这份快照。
+首次禁用前，脚本会把 `all`、`default` 和当前各接口的 `disable_ipv6` 原值保存到 `/var/lib/RisesunStudiosblog/ipv6-before-disable`，重复禁用不会覆盖这份快照。
 
 菜单 `14` 撤回本项目的 IPv6 配置，先恢复 `all`、`default`，再逐接口恢复原值，最后重新加载系统的其他 sysctl 规则。已消失的接口跳过，新接口沿用原来的 `default` 设置。原有或其他持久规则仍禁用 IPv6 的接口会单独列出，脚本不会删除那些规则。恢复失败时保留快照供重试，成功后删除。菜单 `11` 清空网络优化时会保留这个独立开关。
 
@@ -370,7 +370,7 @@ net.ipv4.tcp_ecn = 0
 脚本启动时会写入 Dirty Frag 风险面收敛规则：
 
 ```text
-/etc/modprobe.d/99-joeyblog-security.conf
+/etc/modprobe.d/99-RisesunStudiosblog-security.conf
 ```
 
 包含：
@@ -461,13 +461,13 @@ grep -E '^CONFIG_(HYPERV|HYPERV_STORAGE|HYPERV_NET|PCI_HYPERV|SCSI|BLK_DEV_SD|NV
 9. 卸载 BBR 内核
 ```
 
-脚本会卸载由本项目安装的 `joeyblog` 内核包，并更新引导配置。卸载后建议重启。
+脚本会卸载由本项目安装的 `RisesunStudiosblog` 内核包，并更新引导配置。卸载后建议重启。
 
 ## 反馈
 
 博客：
 
-[JoeyBlog](https://joeyblog.net)
+[RisesunStudiosblog](https://RisesunStudiosblog.net)
 
 反馈群组：
 

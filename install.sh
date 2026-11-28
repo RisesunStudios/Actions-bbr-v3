@@ -38,19 +38,19 @@ CURRENT_ALGO=$(sysctl net.ipv4.tcp_congestion_control | awk '{print $3}')
 CURRENT_QDISC=$(sysctl net.core.default_qdisc | awk '{print $3}')
 
 # sysctl 配置文件路径
-SYSCTL_CONF="/etc/sysctl.d/99-joeyblog.conf"
+SYSCTL_CONF="/etc/sysctl.d/99-RisesunStudiosblog.conf"
 # 模块自动加载配置文件路径
-MODULES_CONF="/etc/modules-load.d/joeyblog-qdisc.conf"
+MODULES_CONF="/etc/modules-load.d/RisesunStudiosblog-qdisc.conf"
 # IPv6 开关使用独立文件，恢复时不改用户自己的 sysctl 配置
-IPV6_CONF="/etc/sysctl.d/99-joeyblog-ipv6.conf"
+IPV6_CONF="/etc/sysctl.d/99-RisesunStudiosblog-ipv6.conf"
 IPV6_PROC_DIR="/proc/sys/net/ipv6/conf"
-IPV6_STATE_FILE="/var/lib/joeyblog/ipv6-before-disable"
+IPV6_STATE_FILE="/var/lib/RisesunStudiosblog/ipv6-before-disable"
 BOOT_DIR="/boot"
-BOOT_BACKUP_DIR="/var/backups/joeyblog-kernel"
+BOOT_BACKUP_DIR="/var/backups/RisesunStudiosblog-kernel"
 DKMS_STATE_DIR="/var/lib/dkms"
 DMI_VENDOR_FILE="/sys/class/dmi/id/sys_vendor"
 # 安全加固配置（Dirty Frag 风险面收敛）
-SECURITY_MODPROBE_CONF="/etc/modprobe.d/99-joeyblog-security.conf"
+SECURITY_MODPROBE_CONF="/etc/modprobe.d/99-RisesunStudiosblog-security.conf"
 # 脚本远程入口和本地快捷命令
 INSTALL_SCRIPT_URL="https://raw.githubusercontent.com/RisesunStudios/Actions-bbr-v3/main/install.sh"
 QUICK_COMMAND_PATH="/usr/local/bin/b"
@@ -1103,18 +1103,18 @@ ask_to_save() {
     fi
 }
 
-# 函数：获取已安装的 joeyblog 内核版本
+# 函数：获取已安装的 RisesunStudiosblog 内核版本
 get_installed_version() {
     local profile="${1:-any}"
     local versions
 
-    versions=$(dpkg -l 2>/dev/null | awk '/^ii/ && $2 ~ /^linux-image-/ && $2 ~ /joeyblog/ {sub(/^linux-image-/, "", $2); print $2}')
+    versions=$(dpkg -l 2>/dev/null | awk '/^ii/ && $2 ~ /^linux-image-/ && $2 ~ /RisesunStudiosblog/ {sub(/^linux-image-/, "", $2); print $2}')
     case "$profile" in
         standard)
-            echo "$versions" | grep -E -- '-joeyblog-bbrv3$' | sort -V | tail -n 1
+            echo "$versions" | grep -E -- '-RisesunStudiosblog-bbrv3$' | sort -V | tail -n 1
             ;;
         max)
-            echo "$versions" | grep -E -- '-joeyblog-bbrv3-max$' | sort -V | tail -n 1
+            echo "$versions" | grep -E -- '-RisesunStudiosblog-bbrv3-max$' | sort -V | tail -n 1
             ;;
         *)
             echo "$versions" | sort -V | tail -n 1
@@ -1147,9 +1147,9 @@ get_expected_installed_version() {
     version="${version%-max}"
 
     if [[ "$profile" == "max" ]]; then
-        echo "${version}-joeyblog-bbrv3-max"
+        echo "${version}-RisesunStudiosblog-bbrv3-max"
     else
-        echo "${version}-joeyblog-bbrv3"
+        echo "${version}-RisesunStudiosblog-bbrv3"
     fi
 }
 
@@ -1239,12 +1239,12 @@ validate_kernel_packages() {
             return 1
         fi
         case "$package_name" in
-            linux-image-*-joeyblog-bbrv3|linux-image-*-joeyblog-bbrv3-max)
+            linux-image-*-RisesunStudiosblog-bbrv3|linux-image-*-RisesunStudiosblog-bbrv3-max)
                 [[ -z "$image_file" ]] || { echo '安装目录包含多个内核镜像，已停止。'; return 1; }
                 image_file="$deb_file"
                 KERNEL_PACKAGE_RELEASE="${package_name#linux-image-}"
                 ;;
-            linux-headers-*-joeyblog-bbrv3|linux-headers-*-joeyblog-bbrv3-max)
+            linux-headers-*-RisesunStudiosblog-bbrv3|linux-headers-*-RisesunStudiosblog-bbrv3-max)
                 headers_found=$((headers_found + 1))
                 ;;
             *) echo "拒绝安装不属于目标内核的包：$package_name"; return 1 ;;
@@ -1535,7 +1535,7 @@ print_separator
 echo -e "\033[36m当前 TCP 拥塞控制算法：\033[0m\033[1;32m$CURRENT_ALGO\033[0m"
 echo -e "\033[36m当前队列管理算法：    \033[0m\033[1;32m$CURRENT_QDISC\033[0m"
 print_separator
-echo -e "\033[1;33m作者：Joey  |  博客：https://joeyblog.net  |  反馈群组：https://t.me/+ft-zI76oovgwNmRh\033[0m"
+echo -e "\033[1;33m作者：Joey  |  博客：https://RisesunStudiosblog.net  |  反馈群组：https://t.me/+ft-zI76oovgwNmRh\033[0m"
 print_separator
 
 echo -e "\033[1;33m╭( ･ㅂ･)و ✧ 你可以选择以下操作哦：\033[0m"
@@ -1637,14 +1637,14 @@ case "$ACTION" in
         ;;
     9)
         echo -e "\033[1;32mヽ(・∀・)ノ 您选择了卸载 BBR 内核！\033[0m"
-        PACKAGES_TO_REMOVE=$(dpkg -l | grep "joeyblog" | awk '{print $2}' | tr '\n' ' ')
+        PACKAGES_TO_REMOVE=$(dpkg -l | grep "RisesunStudiosblog" | awk '{print $2}' | tr '\n' ' ')
         if [[ -n "$PACKAGES_TO_REMOVE" ]]; then
             echo -e "\033[36m将要卸载以下内核包: \033[33m$PACKAGES_TO_REMOVE\033[0m"
             sudo apt-get remove --purge $PACKAGES_TO_REMOVE -y
             update_bootloader
             echo -e "\033[1;32m内核包已卸载。请记得重启系统。\033[0m"
         else
-            echo -e "\033[33m未找到由本脚本安装的 'joeyblog' 内核包。\033[0m"
+            echo -e "\033[33m未找到由本脚本安装的 'RisesunStudiosblog' 内核包。\033[0m"
         fi
         ;;
     10)

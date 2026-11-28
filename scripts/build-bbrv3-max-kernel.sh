@@ -59,9 +59,9 @@ bash "$repo_root/scripts/prepare-kernel-config.sh" "$config_arch"
 bash "$repo_root/scripts/prepare-kernel-packaging.sh"
 
 if [[ "$build_arch" == "arm64" ]]; then
-  make ARCH=arm64 bindeb-pkg -j"$(nproc)" LOCALVERSION=-joeyblog-bbrv3-max KDEB_COMPRESS=gzip skipdbg=true
+  make ARCH=arm64 bindeb-pkg -j"$(nproc)" LOCALVERSION=-RisesunStudiosblog-bbrv3-max KDEB_COMPRESS=gzip skipdbg=true
 else
-  make bindeb-pkg -j"$(nproc)" LOCALVERSION=-joeyblog-bbrv3-max KDEB_COMPRESS=gzip skipdbg=true
+  make bindeb-pkg -j"$(nproc)" LOCALVERSION=-RisesunStudiosblog-bbrv3-max KDEB_COMPRESS=gzip skipdbg=true
 fi
 
 if find "$build_dir" -maxdepth 1 \( -name '*-dbg*.deb' -o -name '*-dbgsym*.deb' \) | grep -q .; then
